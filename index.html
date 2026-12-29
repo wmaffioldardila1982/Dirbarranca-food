@@ -3,208 +3,281 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BarrancaFood - Comida Rápida en Barrancabermeja</title>
-  
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
-
-<!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" href="logo-barrancafood2.png">
-  <link rel="apple-touch-icon" href="logo-barrancafood2.png">
-
-
-  <!-- Bootstrap 5 -->
+  <title>BarrancaFood - Muro del Sabor</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <!-- Estilos personalizados -->
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="style.css">
-  <!-- Etiquetas para compartir en Redes Sociales (WhatsApp, Facebook, etc.) -->
-<meta property="og:title" content="BarrancaFood - Comida Rápida en Barrancabermeja">
-<meta property="og:description" content="Encuentra los mejores puestos informales, filtra por barrio y pide directo por WhatsApp.">
-<meta property="og:image" content="https://dirbarranca-food.vercel.app/logo-barrancafood2.png"> <!-- Asegúrate de que logo.png esté en la raíz -->
-<meta property="og:url" content="https://dirbarranca-food.vercel.app">
-<meta property="og:type" content="website">
-
-<!-- Para Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BarrancaFood - El directorio de comida de Barranca">
-<meta name="twitter:description" content="¿Hambre? Encuentra los mejores puestos de comida rápida cerca de ti.">
-<meta name="twitter:image" content="https://dirbarranca-food.vercel.app/logo-barrancafood2.png">
+  
+  <style>
+    body { background: #f8f9fa; }
+    .hero-muro { background: linear-gradient(135deg, #FF4500 0%, #FF6B35 100%); color: white; padding: 2rem 0; text-align: center; }
+    .hero-muro h1 { font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .buscador-container { background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: -2rem auto 2rem; max-width: 800px; position: relative; z-index: 10; }
+    .buscador-input { border: 2px solid #e0e0e0; border-radius: 10px; padding: 0.75rem; font-size: 1rem; }
+    .buscador-input:focus { border-color: #FF4500; box-shadow: 0 0 0 0.2rem rgba(255, 69, 0, 0.25); outline: none; }
+    .contador-espacios { text-align: center; margin-bottom: 2rem; padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .contador-espacios .numero { font-size: 2rem; font-weight: 900; color: #FF4500; }
+    .cuadricula-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; padding: 1rem; max-width: 1200px; margin: 0 auto; }
+    .cuadrito { aspect-ratio: 1; background: white; border: 2px solid #e0e0e0; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.5rem; }
+    .cuadrito:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255, 69, 0, 0.3); border-color: #FF4500; z-index: 5; }
+    .cuadrito img { width: 100%; height: 70%; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
+    .cuadrito .nombre { font-size: 0.75rem; font-weight: 700; text-align: center; color: #2C2C2C; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .cuadrito.oro { background: linear-gradient(135deg, #fff9e6 0%, #fff 100%); border-color: #ffc107; border-width: 3px; }
+    .cuadrito.oro::before { content: "⭐"; position: absolute; top: 5px; right: 5px; font-size: 1rem; }
+    .cuadrito.vacio { background: #f0f0f0; border: 2px dashed #ccc; }
+    .cuadrito.vacio:hover { background: #e8e8e8; border-color: #FF4500; }
+    .cuadrito.vacio .texto-vacio { color: #999; font-size: 0.7rem; text-align: center; font-weight: 600; }
+    .modal-info .modal-content { border-radius: 15px; overflow: hidden; }
+    .modal-info .modal-header { background: linear-gradient(135deg, #FF4500 0%, #FF6B35 100%); color: white; border: none; }
+    .modal-info .modal-body img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; }
+    .modal-info .info-item { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .modal-info .info-item i { color: #FF4500; margin-right: 0.5rem; width: 20px; }
+    .modal-info .especialidad-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 0.75rem; border-radius: 5px; margin: 1rem 0; font-style: italic; }
+    .modal-info .btn-whatsapp { background: #25D366; color: white; border: none; font-weight: bold; width: 100%; padding: 0.75rem; font-size: 1.1rem; }
+    .modal-info .btn-whatsapp:hover { background: #1da851; color: white; }
+    @media (max-width: 768px) { .cuadricula-container { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.75rem; } .cuadrito .nombre { font-size: 0.65rem; } }
+    @media (max-width: 480px) { .cuadricula-container { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; } }
+  </style>
 </head>
 <body>
 
-
-<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="index.html">
-      <img src="logo-barrancafood.svg" alt="BarrancaFood" width="200" class="me-2">
-      
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link" href="#directorio" style="color:#2C2C2C">
-            <i class="bi bi-search"></i> Directorio
-          </a>
-        </li>
-        <li class="nav-item">
-  <a class="nav-link" href="muro.html" style="color:#2C2C2C">
-    <i class="bi bi-grid-3x3-gap-fill"></i> Muro del Sabor
-  </a>
-</li>
-      </ul>
-    </div>
-  </div>
-</nav>
-  <!-- HERO -->
-  <header class="bg-dark text-white py-5 text-center">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
     <div class="container">
-      <h1 class="display-5 fw-bold">🍔 ¿Qué se te antoja hoy?</h1>
-      <p class="lead">Los mejores puestos informales de Barrancabermeja, a un clic de distancia</p>
-      
-      <!-- BÚSQUEDA -->
-      <div class="row justify-content-center mt-4">
-        <div class="col-md-8">
-          <div class="input-group input-group-lg">
-            <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" id="buscador" class="form-control" placeholder="Busca por nombre, plato o barrio...">
-          </div>
-        </div>
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="logo.svg" alt="BarrancaFood" width="40" height="40" class="me-2">
+        <span class="fw-bold" style="color:#2C2C2C">Barranca<span style="color:#FF4500">Food</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html" style="color:#FF4500; font-weight:bold"><i class="bi bi-grid-3x3-gap-fill"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="directorio.html" style="color:#2C2C2C"><i class="bi bi-list"></i> Directorio</a></li>
+          <li class="nav-item"><a class="nav-link" href="registro.html" style="color:#2C2C2C"><i class="bi bi-plus-circle"></i> Registrar</a></li>
+        </ul>
       </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-muro">
+    <div class="container">
+      <h1>🔥 Muro del Sabor de Barranca</h1>
+      <p>Descubre los mejores puestos de comida rápida en un solo lugar</p>
     </div>
   </header>
 
-  <!-- FILTROS -->
-  <section class="py-4 bg-light border-bottom">
-    <div class="container">
-      <div class="row g-2 align-items-center">
-        <div class="col-md-4">
-          <label class="form-label fw-bold mb-1"><i class="bi bi-geo-alt"></i> Barrio / Sector</label>
-          <select id="filtroBarrio" class="form-select">
-            <option value="">Todos los barrios</option>
+  <!-- Buscador y Filtros -->
+  <div class="container">
+    <div class="buscador-container">
+      <div class="row g-2">
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="buscadorMuro" class="form-control buscador-input border-0" placeholder="Busca por nombre, barrio o tipo...">
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="filtroBarrio" class="form-select buscador-input">
+            <option value="">📍 Todos los barrios</option>
             <option value="Sector Comercial">Sector Comercial</option>
+            <option value="Centro">Centro</option>
             <option value="Galán">Galán</option>
             <option value="Cavipetrol">Cavipetrol</option>
+            <option value="Pueblo Nuevo">Pueblo Nuevo</option>
             <option value="Parnaso">Parnaso</option>
-            <option value="Centro">Centro</option>
-            <option value="La Fortuna">La Fortuna</option>
-            <option value="Vivienda Popular">Vivienda Popular</option>
           </select>
         </div>
-        
-        <div class="col-md-4">
-          <label class="form-label fw-bold mb-1"><i class="bi bi-tag"></i> Categoría</label>
-          <select id="filtroCategoria" class="form-select">
-            <option value="">Todas las categorías</option>
-            <option value="Perros calientes">🌭 Perros calientes</option>
-            <option value="Hamburguesas">🍔 Hamburguesas</option>
-            <option value="Mazorcadas">🌽 Mazorcadas</option>
-            <option value="Fritos">🍟 Fritos</option>
-            <option value="Raspaos">🍧 Raspaos</option>
-            <option value="Crepes y postres">🍰 Crepes y postres</option>
+        <div class="col-6 col-md-3">
+          <select id="filtroCategoria" class="form-select buscador-input">
+            <option value="">🍔 Todas las categorías</option>
+            <option value="Hamburguesas">Hamburguesas</option>
+            <option value="Perros calientes">Perros calientes</option>
+            <option value="Fritos">Fritos</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Pollo">Pollo</option>
             <option value="Otro">Otro</option>
           </select>
         </div>
-        
-        <div class="col-md-4 d-flex align-items-end">
-          <div class="form-check form-switch w-100">
-            <input class="form-check-input" type="checkbox" id="filtroAbierto">
-            <label class="form-check-label fw-bold" for="filtroAbierto">
-              <i class="bi bi-clock"></i> Abierto ahora
-            </label>
+        <div class="col-12 mt-2">
+          <div class="form-check form-switch d-inline-block">
+            <input class="form-check-input" type="checkbox" id="filtroAbierto" style="width:3em; height:1.5em;">
+            <label class="form-check-label fw-bold" for="filtroAbierto">🕐 Solo abiertos ahora</label>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- DIRECTORIO -->
-  <section id="directorio" class="py-5">
-    <div class="container">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">Puestos disponibles</h2>
-        <span id="contador" class="badge bg-danger fs-6">0</span>
-      </div>
-      
-      <div id="listaNegocios" class="row g-4">
-        <!-- Las tarjetas se cargan dinámicamente -->
-        <div class="col-12 text-center py-5">
-          <div class="spinner-border text-danger" role="status"></div>
-          <p class="mt-3">Cargando los mejores sabores de Barranca...</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<!-- MODAL VIDEO -->
-<div class="modal fade" id="modalVideo" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header bg-dark text-white">
-        <h5 class="modal-title" id="tituloVideo">Video</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body p-0">
-        <div class="ratio ratio-16x9 bg-black" id="videoContenedor">
-          <!-- Aquí se inyecta el iframe o video -->
-        </div>
-      </div>
-      <div class="modal-footer bg-light py-2">
-        <small class="text-muted">
-          <i class="bi bi-info-circle"></i> 
-          Si el video no carga, puede ser privado o la plataforma no permite embed.
-        </small>
+  <!-- Contadores -->
+  <div class="container">
+    <div class="contador-espacios">
+      <div class="row align-items-center text-center">
+        <div class="col-4"><small class="text-muted d-block">Negocios</small><span class="numero" id="contadorNegocios">0</span></div>
+        <div class="col-4"><small class="text-muted d-block">Abiertos</small><span class="numero text-success" id="contadorAbiertos">0</span></div>
+        <div class="col-4"><small class="text-muted d-block">Espacios libres</small><span class="numero" id="contadorEspacios">100</span></div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- MODAL GALERÍA -->
-<div class="modal fade" id="modalGaleria" tabindex="-1">
-  <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header bg-dark text-white">
-        <h5 class="modal-title" id="galeriaTitulo">Galería</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body p-0 bg-black">
-        <div id="galeriaCarrusel" class="carousel slide" data-bs-ride="false">
-          <div class="carousel-inner">
-            <!-- Las fotos se inyectan aquí -->
+  <!-- Cuadrícula -->
+  <div class="container mb-5">
+    <div class="cuadricula-container" id="cuadricula">
+      <div class="text-center py-5 w-100"><div class="spinner-border text-danger"></div><p class="mt-3 text-muted">Cargando...</p></div>
+    </div>
+  </div>
+
+  <!-- Modal Info -->
+  <div class="modal fade modal-info" id="modalInfo" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="modalTitulo">Nombre</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <img id="modalImagen" src="" alt="Foto">
+          <div class="info-item"><i class="bi bi-tag-fill"></i><strong>Categoría:</strong> <span id="modalCategoria"></span></div>
+          <div class="info-item"><i class="bi bi-geo-alt-fill"></i><strong>Barrio:</strong> <span id="modalBarrio"></span></div>
+          <div class="info-item"><i class="bi bi-clock-fill"></i><strong>Horario:</strong> <span id="modalHorario"></span></div>
+          <div class="info-item"><i class="bi bi-telephone-fill"></i><strong>WhatsApp:</strong> <span id="modalWhatsapp"></span></div>
+          <div class="especialidad-box" id="modalEspecialidadBox" style="display:none"><i class="bi bi-star-fill text-warning"></i><strong>Especial:</strong> <span id="modalEspecialidad"></span></div>
+          <div class="d-grid gap-2 mt-3">
+            <a id="modalBtnWhatsapp" href="#" target="_blank" class="btn btn-whatsapp"><i class="bi bi-whatsapp"></i> Pedir por WhatsApp</a>
+            <a id="modalBtnMaps" href="#" target="_blank" class="btn btn-outline-danger"><i class="bi bi-map-fill"></i> Ver en mapa</a>
           </div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#galeriaCarrusel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#galeriaCarrusel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-          </button>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-  <!-- FOOTER -->
-  <footer class="bg-dark text-white py-5 mt-5">
-  <div class="container text-center">
-    <img src="logo-barrancafood.svg" alt="BarrancaFood" width="500" class="mb-3">
-    <p class="mb-2">El directorio de comida rápida del Puerto Petrolero</p>
-    <small class="text-white-50">© 2026 - Hecho con 🔥 en Barrancabermeja</small>
-  </div>
-</footer>
+  <!-- Footer -->
+  <footer class="bg-light text-dark py-4 mt-5 border-top">
+    <div class="container text-center">
+      <img src="logo-completo.svg" alt="BarrancaFood" width="300" class="mb-2">
+      <p class="mb-1 text-muted small">El directorio de comida rápida del Puerto Petrolero</p>
+      <small class="text-muted">© 2026 - Hecho con 🔥 en Barrancabermeja</small>
+    </div>
+  </footer>
 
-  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
-  <script src="script.js"></script>
-  <script src="video.js"></script>
+  
+  <script>
+    let negocios = [];
+    const TOTAL_ESPACIOS = 100;
+    
+    function estaAbierto(horario) {
+      if (!horario) return false;
+      const ahora = new Date();
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const diaActual = dias[ahora.getDay()];
+      const horaActual = ahora.getHours() * 60 + ahora.getMinutes();
+      const match = horario.match(/(\w+)\s+a\s+(\w+),?\s+(\d+:\d+\s*[AP]M)\s+a\s+(\d+:\d+\s*[AP]M)/i);
+      if (!match) return false;
+      const [_, diaInicio, diaFin, horaAperturaStr, horaCierreStr] = match;
+      const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+      const idxInicio = diasSemana.indexOf(diaInicio);
+      const idxFin = diasSemana.indexOf(diaFin);
+      const idxActual = diasSemana.indexOf(diaActual);
+      let diaValido = (idxInicio <= idxFin) ? (idxActual >= idxInicio && idxActual <= idxFin) : (idxActual >= idxInicio || idxActual <= idxFin);
+      if (!diaValido) return false;
+      const parseHora = (str) => {
+        const [hora, minMod] = str.trim().split(' ');
+        const [h, m] = hora.split(':').map(Number);
+        let horas = h;
+        if (minMod.toUpperCase() === 'PM' && h !== 12) horas += 12;
+        if (minMod.toUpperCase() === 'AM' && h === 12) horas = 0;
+        return horas * 60 + m;
+      };
+      const apertura = parseHora(horaAperturaStr);
+      const cierre = parseHora(horaCierreStr);
+      return (cierre > apertura) ? (horaActual >= apertura && horaActual <= cierre) : (horaActual >= apertura || horaActual <= cierre);
+    }
+    
+    async function cargarNegocios() {
+      try {
+        const snapshot = await db.collection('negocios').get();
+        negocios = [];
+        snapshot.forEach(doc => {
+          const data = doc.data();
+          if (data.foto && !data.fotos) data.fotos = [data.foto];
+          else if (!data.fotos) data.fotos = [];
+          negocios.push({ id: doc.id, ...data });
+        });
+        negocios.sort((a, b) => {
+          if (a.oro && !b.oro) return -1;
+          if (!a.oro && b.oro) return 1;
+          return (a.nombre || '').localeCompare(b.nombre || '');
+        });
+        aplicarFiltros();
+      } catch (error) { console.error('Error:', error); }
+    }
+    
+    function aplicarFiltros() {
+      const texto = document.getElementById('buscadorMuro').value.toLowerCase();
+      const barrio = document.getElementById('filtroBarrio').value;
+      const categoria = document.getElementById('filtroCategoria').value;
+      const soloAbiertos = document.getElementById('filtroAbierto').checked;
+      
+      const filtrados = negocios.filter(n => {
+        const matchTexto = !texto || (n.nombre || '').toLowerCase().includes(texto) || (n.barrio || '').toLowerCase().includes(texto) || (n.categoria || '').toLowerCase().includes(texto);
+        const matchBarrio = !barrio || n.barrio === barrio;
+        const matchCategoria = !categoria || n.categoria === categoria;
+        const matchAbierto = !soloAbiertos || estaAbierto(n.horario);
+        return matchTexto && matchBarrio && matchCategoria && matchAbierto;
+      });
+      renderizarCuadricula(filtrados);
+      actualizarContadores();
+    }
+    
+    function renderizarCuadricula(filtrados) {
+      const contenedor = document.getElementById('cuadricula');
+      if (filtrados.length === 0) { contenedor.innerHTML = `<div class="text-center py-5 w-100 col-12"><i class="bi bi-search text-muted" style="font-size:3rem"></i><p class="mt-3 text-muted">No se encontraron negocios</p></div>`; return; }
+      let html = filtrados.map(n => {
+        const foto = n.fotos && n.fotos.length > 0 ? n.fotos[0] : 'https://via.placeholder.com/150?text=Sin+foto';
+        const oroClass = n.oro ? 'oro' : '';
+        const abierto = estaAbierto(n.horario);
+        const estadoIcon = abierto ? '🟢' : '🔴';
+        return `<div class="cuadrito ${oroClass}" onclick="abrirInfo('${n.id}')"><img src="${foto}" alt="${n.nombre}" onerror="this.src='https://via.placeholder.com/150?text=Sin+foto'"><div class="nombre">${estadoIcon} ${n.nombre || 'Sin nombre'}</div></div>`;
+      }).join('');
+      const espaciosVacios = Math.max(0, TOTAL_ESPACIOS - negocios.length);
+      for (let i = 0; i < Math.min(espaciosVacios, 20); i++) { html += `<div class="cuadrito vacio" onclick="reservarEspacio()"><div class="texto-vacio"><i class="bi bi-plus-circle" style="font-size:1.5rem"></i><br>¡Reserva tu espacio!</div></div>`; }
+      contenedor.innerHTML = html;
+    }
+    
+    function actualizarContadores() {
+      const abiertos = negocios.filter(n => estaAbierto(n.horario)).length;
+      document.getElementById('contadorNegocios').textContent = negocios.length;
+      document.getElementById('contadorAbiertos').textContent = abiertos;
+      document.getElementById('contadorEspacios').textContent = TOTAL_ESPACIOS - negocios.length;
+    }
+    
+    window.abrirInfo = function(id) {
+      const n = negocios.find(x => x.id === id); if (!n) return;
+      document.getElementById('modalTitulo').textContent = n.nombre || 'Sin nombre';
+      document.getElementById('modalImagen').src = (n.fotos && n.fotos.length > 0) ? n.fotos[0] : 'https://via.placeholder.com/400x200?text=Sin+foto';
+      document.getElementById('modalCategoria').textContent = n.categoria || 'No especificada';
+      document.getElementById('modalBarrio').textContent = n.barrio || 'No especificado';
+      document.getElementById('modalHorario').textContent = n.horario || 'No especificado';
+      document.getElementById('modalWhatsapp').textContent = n.whatsapp || 'No disponible';
+      if (n.especialidad) { document.getElementById('modalEspecialidad').textContent = n.especialidad; document.getElementById('modalEspecialidadBox').style.display = 'block'; } else { document.getElementById('modalEspecialidadBox').style.display = 'none'; }
+      const whatsappLink = n.whatsapp ? `https://wa.me/57${n.whatsapp.replace(/\D/g,'')}?text=Hola,%20vi%20tu%20puesto%20en%20BarrancaFood` : '#';
+      document.getElementById('modalBtnWhatsapp').href = whatsappLink;
+      document.getElementById('modalBtnMaps').href = n.maps || '#';
+      new bootstrap.Modal(document.getElementById('modalInfo')).show();
+    };
+    
+    window.reservarEspacio = function() { window.open(`https://wa.me/573000000000?text=${encodeURIComponent('Hola, quiero reservar un espacio en el Muro del Sabor.')}`, '_blank'); };
+    
+    document.getElementById('buscadorMuro').addEventListener('input', aplicarFiltros);
+    document.getElementById('filtroBarrio').addEventListener('change', aplicarFiltros);
+    document.getElementById('filtroCategoria').addEventListener('change', aplicarFiltros);
+    document.getElementById('filtroAbierto').addEventListener('change', aplicarFiltros);
+    
+    cargarNegocios();
+  </script>
 </body>
 </html>
