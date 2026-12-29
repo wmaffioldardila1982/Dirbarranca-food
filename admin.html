@@ -96,19 +96,16 @@
 </head>
 <body class="admin-bg">
 
-  <nav class="navbar bg-white shadow-sm">
+  <!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
   <div class="container-fluid">
     <span class="navbar-brand fw-bold d-flex align-items-center" style="color:#2C2C2C">
-      <img src="logo-barrancafood.svg" alt="BarrancaFood" width="200" class="me-2">
-      </span>
+      <img src="logo.svg" alt="BarrancaFood" width="40" height="40" class="me-2">
+      Admin Barranca<span style="color:#FF4500">Food</span>
     </span>
     <div class="d-flex gap-2">
-      <a href="index.html" class="btn btn-outline-secondary btn-sm">
-        <i class="bi bi-eye"></i> Ver sitio
-      </a>
-      <button class="btn btn-danger btn-sm" id="btnLogout">
-        <i class="bi bi-box-arrow-right"></i> Salir
-      </button>
+      <a href="index.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye"></i> Ver sitio</a>
+      <button class="btn btn-danger btn-sm" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Salir</button>
     </div>
   </div>
 </nav>
@@ -493,5 +490,14 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
   <script src="admin.js"></script>
+  
+  <!-- Footer (al final del body) -->
+<footer class="bg-light text-dark py-4 mt-5 border-top">
+  <div class="container text-center">
+    <img src="logo-completo.svg" alt="BarrancaFood" width="300" class="mb-2">
+    <p class="mb-1 text-muted small">Panel de Administración</p>
+    <small class="text-muted">© 2026 - Hecho con 🔥 en Barrancabermeja</small>
+  </div>
+</footer>
 </body>
 </html>
